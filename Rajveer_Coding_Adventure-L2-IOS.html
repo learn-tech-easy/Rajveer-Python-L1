@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Rajveer Coding Adventure</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#FFF9F0;min-height:100vh;-webkit-text-size-adjust:100%;}
+.screen{display:none;padding:18px;max-width:680px;margin:0 auto;}
+.big-btn{display:block;width:100%;padding:17px 12px;margin:10px 0;border-radius:20px;border:3px solid transparent;font-size:17px;font-weight:700;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+.btn-y{background:#FAC775;color:#412402;border-color:#EF9F27;}
+.btn-b{background:#B5D4F4;color:#042C53;border-color:#378ADD;}
+.btn-g{background:#C0DD97;color:#173404;border-color:#639922;}
+.btn-pk{background:#F4C0D1;color:#4B1528;border-color:#D4537E;}
+.btn-t{background:#9FE1CB;color:#04342C;border-color:#1D9E75;}
+.btn-p{background:#CECBF6;color:#26215C;border-color:#7F77DD;}
+.btn-o{background:#F5C4B3;color:#4A1B0C;border-color:#D85A30;}
+.btn-r{background:#F7C1C1;color:#501313;border-color:#E24B4A;}
+.hero{text-align:center;padding:20px 0 10px;}
+.title{font-size:22px;font-weight:800;color:#1a1a1a;margin-bottom:6px;}
+.subtitle{font-size:15px;color:#555;line-height:1.6;}
+.section-label{font-size:16px;font-weight:700;color:#1a1a1a;margin:14px 0 6px;}
+.pbar{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px;border:2px solid #e0d8cc;}
+.stxt{font-size:15px;-webkit-flex:1;flex:1;font-weight:700;color:#412402;}
+.ltxt{font-size:13px;color:#666;}
+.code-box{background:#1e1b4b;color:#c4b5fd;border-radius:14px;padding:16px;font-family:'Courier New',Courier,monospace;font-size:14px;line-height:2;margin:10px 0;overflow-x:auto;word-break:break-all;}
+.kw{color:#fde68a;}.str{color:#6ee7b7;}.cmt{color:#6b7280;}
+.out-box{background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:14px 16px;margin:10px 0;font-size:16px;color:#14532d;line-height:1.9;}
+.qbtn{display:block;width:100%;padding:15px;margin:8px 0;border-radius:14px;border:2px solid #d1c7b8;background:#fff;font-size:16px;cursor:pointer;text-align:left;color:#1a1a1a;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:500;}
+.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;}
+.bad{background:#ffe4e6;border-color:#e11d48;color:#9f1239;}
+.chip{display:inline-block;padding:11px 14px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid transparent;margin:4px;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+.abox{padding:11px 14px;border-radius:12px;border:2px solid #d1c7b8;background:#fff;font-size:15px;cursor:pointer;font-family:'Courier New',monospace;font-weight:700;color:#1a1a1a;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;margin:4px;display:inline-block;}
+.drop{border:3px dashed #9ca3af;border-radius:14px;padding:14px;min-height:80px;margin:10px 0;background:#fafafa;}
+.fun{background:#fefce8;border-radius:14px;padding:14px;margin:12px 0;border-left:5px solid #eab308;font-size:14px;color:#713f12;line-height:1.6;}
+.row{display:-webkit-flex;display:flex;gap:10px;margin-top:16px;}
+.nbtn{-webkit-flex:1;flex:1;padding:15px;border-radius:14px;border:2px solid #d1c7b8;background:#fff;font-size:15px;cursor:pointer;color:#1a1a1a;font-weight:700;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+.fb{font-size:14px;min-height:26px;margin:6px 0;font-weight:600;line-height:1.5;}
+.grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px;margin-top:12px;}
+.card{width:calc(50% - 6px);padding:20px 10px;border-radius:20px;border:3px solid transparent;font-size:15px;font-weight:800;cursor:pointer;text-align:center;line-height:1.4;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+.icon{display:block;font-size:32px;margin-bottom:6px;}
+.srow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:12px;margin:12px 0;}
+.srow input[type=range]{-webkit-flex:1;flex:1;-webkit-appearance:none;height:10px;border-radius:5px;background:#e0d8cc;outline:none;}
+.srow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#7c3aed;cursor:pointer;}
+.ndisp{font-size:24px;font-weight:800;color:#4c1d95;min-width:40px;text-align:center;}
+.lout{background:#fff;border:2px solid #059669;border-radius:12px;padding:12px;margin:10px 0;font-family:'Courier New',monospace;font-size:14px;color:#064e3b;line-height:1.9;min-height:50px;}
+.irow{display:-webkit-flex;display:flex;gap:8px;margin:10px 0;-webkit-flex-wrap:wrap;flex-wrap:wrap;}
+.tinput{-webkit-flex:1;flex:1;min-width:120px;padding:13px 14px;border-radius:12px;border:2px solid #d1c7b8;font-size:15px;font-family:'Courier New',monospace;color:#1a1a1a;background:#fff;outline:none;-webkit-appearance:none;}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid #7c3aed;padding:2px 8px;font-size:15px;font-family:'Courier New',monospace;color:#4c1d95;text-align:center;}
+.pstrip{background:#e0d8cc;border-radius:8px;height:8px;margin:8px 0 14px;overflow:hidden;}
+.pfill{background:#7c3aed;height:100%;border-radius:8px;}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="pg_home" class="screen" style="display:block">
+  <div class="hero">
+    <div style="font-size:64px;margin-bottom:8px">&#129302;</div>
+    <div class="title">Hi Rajveer! &#128075;</div>
+    <div class="subtitle">Welcome to <strong>Code Land!</strong><br>Learn Python with silly robots!<br>Tap a lesson to start your adventure!</div>
+  </div>
+  <div class="pbar">
+    <div style="font-size:22px">&#11088;</div>
+    <div class="stxt" id="hstars">0 stars collected</div>
+    <div class="ltxt" id="hlvl">Beginner</div>
+  </div>
+  <div class="section-label">&#127775; Choose your lesson:</div>
+  <div class="grid">
+    <button class="card btn-y" onclick="showPage('pg_l1')"><span class="icon">&#128483;</span>Lesson 1<br><small style="font-weight:500;font-size:13px">Talking Robots</small></button>
+    <button class="card btn-b" onclick="showPage('pg_l2')"><span class="icon">&#128290;</span>Lesson 2<br><small style="font-weight:500;font-size:13px">Robot Math</small></button>
+    <button class="card btn-g" onclick="showPage('pg_l3')"><span class="icon">&#128230;</span>Lesson 3<br><small style="font-weight:500;font-size:13px">Robot Boxes</small></button>
+    <button class="card btn-pk" onclick="showPage('pg_l4')"><span class="icon">&#9878;</span>Lesson 4<br><small style="font-weight:500;font-size:13px">If/Else Magic</small></button>
+    <button class="card btn-t" onclick="showPage('pg_l5')"><span class="icon">&#128260;</span>Lesson 5<br><small style="font-weight:500;font-size:13px">Loops!</small></button>
+    <button class="card btn-p" onclick="showPage('pg_l6')"><span class="icon">&#128221;</span>Lesson 6<br><small style="font-weight:500;font-size:13px">Lists</small></button>
+    <button class="card btn-o" onclick="showPage('pg_l7')"><span class="icon">&#129304;</span>Lesson 7<br><small style="font-weight:500;font-size:13px">Functions!</small></button>
+    <button class="card btn-r" onclick="showPage('pg_quiz');startQuiz()"><span class="icon">&#127918;</span>Big Quiz!<br><small style="font-weight:500;font-size:13px">Test everything</small></button>
+  </div>
+  <button class="big-btn btn-t" onclick="showPage('pg_build');initBuild()" style="margin-top:12px">&#127959; Build a Real Program!</button>
+  <div style="text-align:center;margin-top:14px;color:#aaa;font-size:12px">Made with &#10084; for Rajveer &#127302;</div>
+</div>
+
+<!-- LESSON 1 -->
+<div id="pg_l1" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="s1">0 stars</div></div>
+  <div class="title">&#128483; Talking Robots!</div>
+  <div class="subtitle" style="margin:8px 0 12px">In Python, robots talk using <strong>print()</strong> — like giving a robot a microphone! &#127908;</div>
+  <div class="fun">&#129300; <strong>Fun fact!</strong> The first computer bug was a REAL bug! In 1947 a moth got stuck inside a computer. That's why we say "debugging" code! &#129419;</div>
+  <div class="section-label">This is Python code:</div>
+  <div class="code-box">
+    <span class="kw">print</span>(<span class="str">"Hello Rajveer!"</span>)<br>
+    <span class="kw">print</span>(<span class="str">"I am a silly robot!"</span>)<br>
+    <span class="kw">print</span>(<span class="str">"I love pizza!"</span>)
+  </div>
+  <div class="out-box" id="o1" style="display:none">&#9989; Hello Rajveer!<br>&#9989; I am a silly robot!<br>&#9989; I love pizza!</div>
+  <button class="big-btn btn-y" onclick="show('o1');addStar(1)">&#9654; Run the Code!</button>
+  <div class="section-label">Fill in the blank — which is correct?</div>
+  <div style="font-size:16px;line-height:3;color:#1a1a1a"><span style="font-family:'Courier New',monospace">print(<span class="blank" id="bl1">?</span>)</span></div>
+  <div>
+    <button class="abox" id="a1a" onclick="fillBlank('bl1','&quot;Hello World!&quot;','ok','fb1','a1a','a1b','a1c')">  "Hello World!"  </button>
+    <button class="abox" id="a1b" onclick="fillBlank('bl1','12345','num','fb1','a1a','a1b','a1c')">  12345  </button>
+    <button class="abox" id="a1c" onclick="fillBlank('bl1','pizza','bare','fb1','a1a','a1b','a1c')">  pizza  </button>
+  </div>
+  <div class="fb" id="fb1"></div>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_l2')">Next &#10145;</button>
+  </div>
+</div>
+
+<!-- LESSON 2 -->
+<div id="pg_l2" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="s2">0 stars</div></div>
+  <div class="title">&#128290; Robot Math!</div>
+  <div class="subtitle" style="margin:8px 0 12px">Python is a SUPER calculator! + minus * and more!</div>
+  <div class="fun">&#129300; <strong>Fun fact!</strong> Python is named after a comedy TV show "Monty Python's Flying Circus" — NOT the snake! &#128013; The creator wanted coding to be fun!</div>
+  <div class="code-box">
+    <span class="cmt"># + add &nbsp; - minus &nbsp; * multiply</span><br>
+    <span class="kw">print</span>(3 + 4) &nbsp;<span class="cmt">&#8594; 7</span><br>
+    <span class="kw">print</span>(10 - 2) <span class="cmt">&#8594; 8</span><br>
+    <span class="kw">print</span>(5 * 2) &nbsp;<span class="cmt">&#8594; 10</span>
+  </div>
+  <div class="section-label">Guess the answer! &#129504;</div>
+  <div id="mq" style="font-size:20px;font-family:'Courier New',monospace;text-align:center;padding:16px;background:#fff;border-radius:14px;margin:10px 0;border:2px solid #d1c7b8;color:#1a1a1a;font-weight:700;"></div>
+  <div id="mo" style="margin:8px 0"></div>
+  <div class="fb" id="mfb"></div>
+  <button class="big-btn btn-b" id="mnxt" onclick="nextMath()" style="display:none">Next question! &#10145;</button>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_l3')">Next &#10145;</button>
+  </div>
+</div>
+
+<!-- LESSON 3 -->
+<div id="pg_l3" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="s3">0 stars</div></div>
+  <div class="title">&#128230; Robot Boxes!</div>
+  <div class="subtitle" style="margin:8px 0 12px">A <strong>variable</strong> is a labelled box &#128230; that stores things!</div>
+  <div class="fun">&#129300; <strong>Fun fact!</strong> Your brain is like a computer! It stores memories (variables), makes decisions (if/else), and repeats things (loops)! &#129504;</div>
+  <div class="code-box">
+    name = <span class="str">"Rajveer"</span><br>
+    age = 6<br>
+    fav = <span class="str">"pizza"</span><br><br>
+    <span class="kw">print</span>(name) &nbsp;<span class="cmt">&#8594; Rajveer</span><br>
+    <span class="kw">print</span>(age) &nbsp;&nbsp;<span class="cmt">&#8594; 6</span><br>
+    <span class="kw">print</span>(fav) &nbsp;&nbsp;<span class="cmt">&#8594; pizza</span>
+  </div>
+  <div class="out-box" id="o3" style="display:none">&#9989; Rajveer<br>&#9989; 6<br>&#9989; pizza</div>
+  <button class="big-btn btn-g" onclick="show('o3');addStar(1)">&#9654; Run the Code!</button>
+  <div class="section-label">Which box holds the NAME?</div>
+  <button class="qbtn" id="q3a" onclick="ansQ('q3a','q3b','q3c','y','fb3',2)">name = "Rajveer"</button>
+  <button class="qbtn" id="q3b" onclick="ansQ('q3a','q3b','q3c','n','fb3',2)">age = 6</button>
+  <button class="qbtn" id="q3c" onclick="ansQ('q3a','q3b','q3c','x','fb3',2)">fav = "pizza"</button>
+  <div class="fb" id="fb3"></div>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_l4')">Next &#10145;</button>
+  </div>
+</div>
+
+<!-- LESSON 4 -->
+<div id="pg_l4" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="s4">0 stars</div></div>
+  <div class="title">&#9878; If / Else Magic!</div>
+  <div class="subtitle" style="margin:8px 0 12px"><strong>if/else</strong> lets the robot make choices — just like YOU do every day!</div>
+  <div class="fun">&#129300; <strong>Fun fact!</strong> Every app on your iPad uses if/else millions of times per second! "If button tapped — open app! Else — do nothing!" &#128241;</div>
+  <div class="code-box">
+    age = 6<br><br>
+    <span class="kw">if</span> age &gt;= 5:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">print</span>(<span class="str">"You can go to school!"</span>)<br>
+    <span class="kw">else</span>:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">print</span>(<span class="str">"Stay home and play!"</span>)
+  </div>
+  <div class="out-box" id="o4" style="display:none">&#9989; You can go to school!</div>
+  <button class="big-btn btn-pk" onclick="show('o4');addStar(1)">&#9654; Run the Code!</button>
+  <div class="section-label">Try it! Move the slider then ask the robot:</div>
+  <div class="srow">
+    <span style="font-size:14px;color:#555;white-space:nowrap;font-weight:600">Age:</span>
+    <input type="range" min="1" max="12" value="6" id="aslider" oninput="document.getElementById('adisp').textContent=this.value">
+    <div class="ndisp" id="adisp">6</div>
+  </div>
+  <button class="big-btn btn-pk" onclick="testAge()">&#129302; Ask the Robot!</button>
+  <div class="out-box" id="aout" style="display:none"></div>
+  <div class="section-label">What does the robot say if age = 3?</div>
+  <button class="qbtn" id="q4a" onclick="ansQ('q4a','q4b','','n','fb4',2)">You can go to school!</button>
+  <button class="qbtn" id="q4b" onclick="ansQ('q4a','q4b','','y','fb4',2)">Stay home and play!</button>
+  <div class="fb" id="fb4"></div>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_l5')">Next &#10145;</button>
+  </div>
+</div>
+
+<!-- LESSON 5 -->
+<div id="pg_l5" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="s5">0 stars</div></div>
+  <div class="title">&#128260; Loops!</div>
+  <div class="subtitle" style="margin:8px 0 12px">A <strong>loop</strong> tells the robot: "Do this again and again!" Super lazy coder trick!</div>
+  <div class="fun">&#129300; <strong>Fun fact!</strong> Video games use loops! Every second: check buttons &#8594; move player &#8594; draw screen &#8594; REPEAT! 60 times per second! &#127918;</div>
+  <div class="code-box">
+    <span class="cmt"># Prints "Hello!" 5 times automatically!</span><br>
+    <span class="kw">for</span> i <span class="kw">in</span> range(5):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">print</span>(<span class="str">"Hello!"</span>)
+  </div>
+  <div class="section-label">How many times should the robot say "Hello"?</div>
+  <div class="srow">
+    <span style="font-size:14px;color:#555;white-space:nowrap;font-weight:600">Times:</span>
+    <input type="range" min="1" max="8" value="3" id="lslider" oninput="document.getElementById('ldisp').textContent=this.value">
+    <div class="ndisp" id="ldisp">3</div>
+  </div>
+  <button class="big-btn btn-t" onclick="runLoop()">&#9654; Run the Loop!</button>
+  <div class="lout" id="lout">Press Run to see the loop! &#128064;</div>
+  <div class="section-label">Quick question!</div>
+  <div style="font-size:15px;color:#1a1a1a;margin-bottom:8px;font-weight:600"><code style="background:#e0e7ff;padding:3px 8px;border-radius:6px">range(4)</code> makes the loop run how many times?</div>
+  <button class="qbtn" id="q5a" onclick="ansQ('q5a','q5b','q5c','n','fb5',2)">2 times</button>
+  <button class="qbtn" id="q5b" onclick="ansQ('q5a','q5b','q5c','n','fb5',2)">3 times</button>
+  <button class="qbtn" id="q5c" onclick="ansQ('q5a','q5b','q5c','y','fb5',2)">4 times</button>
+  <div class="fb" id="fb5"></div>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_l6')">Next &#10145;</button>
+  </div>
+</div>
+
+<!-- LESSON 6 -->
+<div id="pg_l6" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="s6">0 stars</div></div>
+  <div class="title">&#128221; Lists!</div>
+  <div class="subtitle" style="margin:8px 0 12px">A <strong>list</strong> is like a shopping bag &#128717; — it holds LOTS of things!</div>
+  <div class="fun">&#129300; <strong>Fun fact!</strong> YouTube uses Python lists to track every video you watch! Your recommendations are a giant Python list! &#127897;</div>
+  <div class="code-box">
+    <span class="cmt"># Square brackets [ ] make a list</span><br>
+    fruits = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"mango"</span>]<br><br>
+    <span class="kw">print</span>(fruits[0]) <span class="cmt">&#8594; apple</span><br>
+    <span class="kw">print</span>(fruits[1]) <span class="cmt">&#8594; banana</span><br>
+    <span class="kw">print</span>(fruits[2]) <span class="cmt">&#8594; mango</span>
+  </div>
+  <div class="fun" style="background:#fce7f3;border-color:#db2777;color:#831843">&#129300; Computers count from <strong>0</strong> not 1! First item is always [0]. Weird but true! &#129302;</div>
+  <div class="out-box" id="o6" style="display:none">&#9989; apple<br>&#9989; banana<br>&#9989; mango</div>
+  <button class="big-btn btn-p" onclick="show('o6');addStar(1)">&#9654; Run the Code!</button>
+  <div class="section-label">What does fruits[0] print?</div>
+  <button class="qbtn" id="q6a" onclick="ansQ('q6a','q6b','q6c','y','fb6',2)">apple</button>
+  <button class="qbtn" id="q6b" onclick="ansQ('q6a','q6b','q6c','n','fb6',2)">banana</button>
+  <button class="qbtn" id="q6c" onclick="ansQ('q6a','q6b','q6c','n','fb6',2)">mango</button>
+  <div class="fb" id="fb6"></div>
+  <div class="section-label">Make YOUR own list! Type 2 favourite things:</div>
+  <div class="irow">
+    <input class="tinput" id="f1" type="text" placeholder="e.g. mango" maxlength="15">
+    <input class="tinput" id="f2" type="text" placeholder="e.g. cricket" maxlength="15">
+  </div>
+  <button class="big-btn btn-p" onclick="myList()">&#129302; Make My List!</button>
+  <div class="code-box" id="mylist" style="display:none"></div>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_l7')">Next &#10145;</button>
+  </div>
+</div>
+
+<!-- LESSON 7 -->
+<div id="pg_l7" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="s7">0 stars</div></div>
+  <div class="title">&#129304; Functions!</div>
+  <div class="subtitle" style="margin:8px 0 12px">A <strong>function</strong> is a magic spell &#10024; — write it once, use it anywhere!</div>
+  <div class="fun">&#129300; <strong>Fun fact!</strong> When you tap Like on Instagram it calls a function like <code style="background:#fef9c3;padding:1px 5px;border-radius:4px">like_photo()</code>! Every app is thousands of functions! &#128247;</div>
+  <div class="code-box">
+    <span class="cmt"># def = define = create a new spell!</span><br>
+    <span class="kw">def</span> say_hello(name):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">print</span>(<span class="str">"Hello, "</span> + name + <span class="str">"!"</span>)<br><br>
+    <span class="cmt"># Now cast the spell!</span><br>
+    say_hello(<span class="str">"Rajveer"</span>)<br>
+    say_hello(<span class="str">"Mum"</span>)<br>
+    say_hello(<span class="str">"Dad"</span>)
+  </div>
+  <div class="out-box" id="o7" style="display:none">&#9989; Hello, Rajveer!<br>&#9989; Hello, Mum!<br>&#9989; Hello, Dad!</div>
+  <button class="big-btn btn-o" onclick="show('o7');addStar(1)">&#9654; Run the Code!</button>
+  <div class="section-label">Cast YOUR spell! Type a name:</div>
+  <div class="irow">
+    <input class="tinput" id="spellname" type="text" placeholder="Type a name..." maxlength="20">
+  </div>
+  <button class="big-btn btn-o" onclick="castSpell()">&#10024; Cast the Greeting Spell!</button>
+  <div class="out-box" id="spellout" style="display:none"></div>
+  <div class="section-label">What does <code style="background:#e0e7ff;padding:2px 6px;border-radius:4px">def</code> mean in Python?</div>
+  <button class="qbtn" id="q7a" onclick="ansQ('q7a','q7b','q7c','n','fb7',2)">Delete something</button>
+  <button class="qbtn" id="q7b" onclick="ansQ('q7a','q7b','q7c','y','fb7',2)">Define (create) a function</button>
+  <button class="qbtn" id="q7c" onclick="ansQ('q7a','q7b','q7c','n','fb7',2)">Do a loop</button>
+  <div class="fb" id="fb7"></div>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_quiz');startQuiz()">Big Quiz! &#127918;</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="pg_quiz" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="sq">0 stars</div></div>
+  <div class="title">&#127918; Big Quiz!</div>
+  <div class="subtitle" style="margin:8px 0 14px">7 questions — 3 stars each! You've got this Rajveer! &#128170;</div>
+  <div class="pstrip"><div class="pfill" id="qbar" style="width:0%"></div></div>
+  <div id="qarea"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+    <button class="nbtn" onclick="showPage('pg_build');initBuild()">Build! &#127959;</button>
+  </div>
+</div>
+
+<!-- BUILD -->
+<div id="pg_build" class="screen">
+  <div class="pbar"><div style="font-size:20px">&#11088;</div><div class="stxt" id="sb">0 stars</div></div>
+  <div class="title">&#127959; Build a Program!</div>
+  <div class="subtitle" style="margin:8px 0 12px">Tap the colourful blocks to add them to your program — then press Run!</div>
+  <div class="section-label">Code blocks (tap to add &#128071;):</div>
+  <div id="bsrc" style="margin:8px 0"></div>
+  <div class="section-label">Your program &#128221;:</div>
+  <div class="drop" id="bzone"><span id="bzone_hint" style="color:#9ca3af;font-size:14px">Tap blocks above to add them here...</span></div>
+  <button class="big-btn btn-t" onclick="runBuild()">&#9654; Run My Program!</button>
+  <div class="out-box" id="bout" style="display:none"></div>
+  <button class="big-btn btn-r" onclick="initBuild()" style="margin-top:6px">&#8634; Start Over</button>
+  <div style="text-align:center;margin-top:16px;padding:16px;background:#fefce8;border-radius:14px;border:2px solid #eab308;">
+    <div style="font-size:32px">&#127942;</div>
+    <div style="font-size:14px;font-weight:700;color:#713f12;margin-top:6px">Well done Rajveer!<br>You are a REAL programmer!</div>
+  </div>
+  <div class="row">
+    <button class="nbtn" onclick="showPage('pg_home')">&#127968; Home</button>
+  </div>
+</div>
+
+<script type="text/javascript">
+// ── PAGE IDs ──────────────────────────────────────────
+var ALL_PAGES = ['pg_home','pg_l1','pg_l2','pg_l3','pg_l4','pg_l5','pg_l6','pg_l7','pg_quiz','pg_build'];
+var STAR_IDS  = ['hstars','s1','s2','s3','s4','s5','s6','s7','sq','sb'];
+
+var stars = 0;
+
+function showPage(id) {
+  var i;
+  for (i = 0; i < ALL_PAGES.length; i++) {
+    var el = document.getElementById(ALL_PAGES[i]);
+    if (el) el.style.display = 'none';
+  }
+  var target = document.getElementById(id);
+  if (target) target.style.display = 'block';
+  window.scrollTo(0, 0);
+  updateStars();
+  if (id === 'pg_l2') initMath();
+}
+
+function show(id) {
+  var el = document.getElementById(id);
+  if (el) el.style.display = 'block';
+}
+
+function addStar(n) {
+  stars += n;
+  updateStars();
+}
+
+function updateStars() {
+  var txt = stars + ' star' + (stars !== 1 ? 's' : '') + ' collected';
+  var lvl = stars < 3 ? 'Beginner' : stars < 8 ? 'Explorer &#128640;' : stars < 18 ? 'Coder &#128187;' : 'Superstar &#127775;';
+  var i, el;
+  for (i = 0; i < STAR_IDS.length; i++) {
+    el = document.getElementById(STAR_IDS[i]);
+    if (el) el.textContent = txt;
+  }
+  el = document.getElementById('hlvl');
+  if (el) el.innerHTML = lvl;
+}
+
+// ── LESSON 1 ────────────────────────────────
+function fillBlank(blankId, val, type, fbId, id1, id2, id3) {
+  var blank = document.getElementById(blankId);
+  var fb = document.getElementById(fbId);
+  var a = document.getElementById(id1);
+  var b = document.getElementById(id2);
+  var c = document.getElementById(id3);
+  if (a) a.style.pointerEvents = 'none';
+  if (b) b.style.pointerEvents = 'none';
+  if (c) c.style.pointerEvents = 'none';
+  blank.innerHTML = val;
+  if (type === 'ok') {
+    blank.style.color = '#14532d';
+    blank.style.borderColor = '#16a34a';
+    fb.textContent = 'Correct! Text always needs "quotes" in Python! +2 stars!';
+    fb.style.color = '#14532d';
+    addStar(2);
+  } else if (type === 'num') {
+    blank.style.color = '#9f1239';
+    blank.style.borderColor = '#e11d48';
+    fb.textContent = 'Numbers work but we wanted text! The right answer is "Hello World!" with quotes.';
+    fb.style.color = '#9f1239';
+  } else {
+    blank.style.color = '#9f1239';
+    blank.style.borderColor = '#e11d48';
+    fb.textContent = 'Close! But bare words need "quotes" around them. Try "Hello World!"';
+    fb.style.color = '#9f1239';
+  }
+}
+
+// ── LESSON 2: MATH ─────────────────────────
+var mathQs = [
+  {q:'print(3 + 4)', a:7,  opts:[5,7,10]},
+  {q:'print(9 - 3)', a:6,  opts:[3,6,12]},
+  {q:'print(2 * 5)', a:10, opts:[7,10,25]},
+  {q:'print(8 + 2)', a:10, opts:[6,10,16]},
+  {q:'print(4 * 3)', a:12, opts:[7,12,34]},
+  {q:'print(15 - 7)',a:8,  opts:[8,9,22]}
+];
+var mathIdx = 0;
+
+function initMath() { mathIdx = 0; showMath(); }
+
+function showMath() {
+  if (mathIdx >= mathQs.length) {
+    document.getElementById('mq').textContent = 'You finished all the maths! Great job! ';
+    document.getElementById('mo').innerHTML = '';
+    document.getElementById('mfb').textContent = '';
+    document.getElementById('mnxt').style.display = 'none';
+    return;
+  }
+  var q = mathQs[mathIdx];
+  document.getElementById('mq').textContent = q.q + ' = ?';
+  var opts = q.opts.slice().sort(function() { return Math.random() - 0.5; });
+  var html = '';
+  var i;
+  for (i = 0; i < opts.length; i++) {
+    html += '<button class="abox" onclick="checkMath(' + opts[i] + ',' + q.a + ',this)">' + opts[i] + '</button> ';
+  }
+  document.getElementById('mo').innerHTML = html;
+  document.getElementById('mfb').textContent = '';
+  document.getElementById('mnxt').style.display = 'none';
+}
+
+function checkMath(chosen, correct, btn) {
+  var mo = document.getElementById('mo');
+  var btns = mo.getElementsByTagName('button');
+  var i;
+  for (i = 0; i < btns.length; i++) btns[i].style.pointerEvents = 'none';
+  var fb = document.getElementById('mfb');
+  if (chosen === correct) {
+    btn.style.background = '#dcfce7';
+    btn.style.borderColor = '#16a34a';
+    btn.style.color = '#14532d';
+    fb.textContent = 'CORRECT! Maths wizard! +2 stars!';
+    fb.style.color = '#14532d';
+    addStar(2);
+  } else {
+    btn.style.background = '#ffe4e6';
+    btn.style.borderColor = '#e11d48';
+    btn.style.color = '#9f1239';
+    fb.textContent = 'Not quite — the answer is ' + correct + '. Keep going!';
+    fb.style.color = '#9f1239';
+  }
+  document.getElementById('mnxt').style.display = 'block';
+}
+
+function nextMath() { mathIdx++; showMath(); }
+
+// ── GENERIC QUIZ BUTTON (3 options, 1 correct) ────────
+function ansQ(id1, id2, id3, result, fbId, pts) {
+  var btns = [document.getElementById(id1), document.getElementById(id2)];
+  if (id3) btns.push(document.getElementById(id3));
+  var i;
+  for (i = 0; i < btns.length; i++) {
+    if (btns[i]) btns[i].style.pointerEvents = 'none';
+  }
+  var which;
+  if (result === 'y') which = id1;
+  else if (result === 'n') which = id2;
+  else which = id3;
+
+  // For 2-button version: id1=wrong, id2=correct when result='y'/'n'
+  // Re-interpret: the button that was CLICKED is the one being judged
+  // Actually this function is called from the button with 'y' for correct
+  // We need the clicked button — pass it differently
+  // ... simpler: we already know from caller which was clicked
+  var fb = document.getElementById(fbId);
+  if (result === 'y') {
+    if (document.getElementById(id1)) document.getElementById(id1).className = 'qbtn ok';
+    fb.style.color = '#14532d';
+    addStar(pts);
+  } else {
+    fb.style.color = '#9f1239';
+    // highlight the correct one green — it's always id1 for these lessons
+    if (document.getElementById(id1)) document.getElementById(id1).className = 'qbtn ok';
+  }
+}
+
+// Smarter version used by lessons 3-7
+// Called directly from each button with correct/incorrect info encoded
+function ansQ3(clickedId, correctId, allIds, fbId, pts) {
+  var ids = allIds.split(',');
+  var i, el;
+  for (i = 0; i < ids.length; i++) {
+    el = document.getElementById(ids[i]);
+    if (el) el.style.pointerEvents = 'none';
+  }
+  var fb = document.getElementById(fbId);
+  var clicked = document.getElementById(clickedId);
+  var correct = document.getElementById(correctId);
+  if (clickedId === correctId) {
+    if (clicked) clicked.className = 'qbtn ok';
+    fb.style.color = '#14532d';
+    addStar(pts);
+  } else {
+    if (clicked) clicked.className = 'qbtn bad';
+    if (correct) correct.className = 'qbtn ok';
+    fb.style.color = '#9f1239';
+  }
+}
+
+// Rebuild L3–L7 answers using ansQ3
+// (overrides previous simple ansQ calls in HTML)
+// L3
+function a3(btn, id, correct) {
+  var ids = 'q3a,q3b,q3c';
+  var fb = document.getElementById('fb3');
+  var i, el, allIds = ids.split(',');
+  for (i = 0; i < allIds.length; i++) {
+    el = document.getElementById(allIds[i]);
+    if (el) el.style.pointerEvents = 'none';
+  }
+  var cel = document.getElementById(correct);
+  if (id === correct) {
+    btn.className = 'qbtn ok';
+    fb.textContent = 'YES! name = "Rajveer" is the name box! +2 stars!';
+    fb.style.color = '#14532d';
+    addStar(2);
+  } else {
+    btn.className = 'qbtn bad';
+    if (cel) cel.className = 'qbtn ok';
+    fb.textContent = 'Not quite! name = "Rajveer" is the name box!';
+    fb.style.color = '#9f1239';
+  }
+}
+
+// L4
+function a4(btn, id, correct) {
+  var ids = ['q4a','q4b'];
+  var i, el;
+  for (i = 0; i < ids.length; i++) {
+    el = document.getElementById(ids[i]);
+    if (el) el.style.pointerEvents = 'none';
+  }
+  var fb = document.getElementById('fb4');
+  var cel = document.getElementById(correct);
+  if (id === correct) {
+    btn.className = 'qbtn ok';
+    fb.textContent = 'Correct! 3 < 5 so the else runs — Stay home and play! +2 stars!';
+    fb.style.color = '#14532d';
+    addStar(2);
+  } else {
+    btn.className = 'qbtn bad';
+    if (cel) cel.className = 'qbtn ok';
+    fb.textContent = 'Not quite! 3 is less than 5 so the else part runs!';
+    fb.style.color = '#9f1239';
+  }
+}
+
+// L5
+function a5(btn, id, correct) {
+  var ids = ['q5a','q5b','q5c'];
+  var i, el;
+  for (i = 0; i < ids.length; i++) {
+    el = document.getElementById(ids[i]);
+    if (el) el.style.pointerEvents = 'none';
+  }
+  var fb = document.getElementById('fb5');
+  var cel = document.getElementById(correct);
+  if (id === correct) {
+    btn.className = 'qbtn ok';
+    fb.textContent = 'YES! range(4) loops exactly 4 times! +2 stars!';
+    fb.style.color = '#14532d';
+    addStar(2);
+  } else {
+    btn.className = 'qbtn bad';
+    if (cel) cel.className = 'qbtn ok';
+    fb.textContent = 'Not quite! range(4) = 4 times!';
+    fb.style.color = '#9f1239';
+  }
+}
+
+// L6
+function a6(btn, id, correct) {
+  var ids = ['q6a','q6b','q6c'];
+  var i, el;
+  for (i = 0; i < ids.length; i++) {
+    el = document.getElementById(ids[i]);
+    if (el) el.style.pointerEvents = 'none';
+  }
+  var fb = document.getElementById('fb6');
+  var cel = document.getElementById(correct);
+  if (id === correct) {
+    btn.className = 'qbtn ok';
+    fb.textContent = 'Amazing! fruits[0] = FIRST item = apple! Computers count from 0! +2 stars!';
+    fb.style.color = '#14532d';
+    addStar(2);
+  } else {
+    btn.className = 'qbtn bad';
+    if (cel) cel.className = 'qbtn ok';
+    fb.textContent = 'Remember: [0] is the first! fruits[0] = apple!';
+    fb.style.color = '#9f1239';
+  }
+}
+
+// L7
+function a7(btn, id, correct) {
+  var ids = ['q7a','q7b','q7c'];
+  var i, el;
+  for (i = 0; i < ids.length; i++) {
+    el = document.getElementById(ids[i]);
+    if (el) el.style.pointerEvents = 'none';
+  }
+  var fb = document.getElementById('fb7');
+  var cel = document.getElementById(correct);
+  if (id === correct) {
+    btn.className = 'qbtn ok';
+    fb.textContent = 'Correct! def = define = create a new function spell! +2 stars!';
+    fb.style.color = '#14532d';
+    addStar(2);
+  } else {
+    btn.className = 'qbtn bad';
+    if (cel) cel.className = 'qbtn ok';
+    fb.textContent = 'Not quite! def means define — creating a reusable spell!';
+    fb.style.color = '#9f1239';
+  }
+}
+
+// Reassign button clicks to use proper functions
+window.onload = function() {
+  // L3 buttons
+  var q3a = document.getElementById('q3a');
+  var q3b = document.getElementById('q3b');
+  var q3c = document.getElementById('q3c');
+  if (q3a) q3a.onclick = function() { a3(this,'q3a','q3a'); };
+  if (q3b) q3b.onclick = function() { a3(this,'q3b','q3a'); };
+  if (q3c) q3c.onclick = function() { a3(this,'q3c','q3a'); };
+  // L4
+  var q4a = document.getElementById('q4a');
+  var q4b = document.getElementById('q4b');
+  if (q4a) q4a.onclick = function() { a4(this,'q4a','q4b'); };
+  if (q4b) q4b.onclick = function() { a4(this,'q4b','q4b'); };
+  // L5
+  var q5a = document.getElementById('q5a');
+  var q5b = document.getElementById('q5b');
+  var q5c = document.getElementById('q5c');
+  if (q5a) q5a.onclick = function() { a5(this,'q5a','q5c'); };
+  if (q5b) q5b.onclick = function() { a5(this,'q5b','q5c'); };
+  if (q5c) q5c.onclick = function() { a5(this,'q5c','q5c'); };
+  // L6
+  var q6a = document.getElementById('q6a');
+  var q6b = document.getElementById('q6b');
+  var q6c = document.getElementById('q6c');
+  if (q6a) q6a.onclick = function() { a6(this,'q6a','q6a'); };
+  if (q6b) q6b.onclick = function() { a6(this,'q6b','q6a'); };
+  if (q6c) q6c.onclick = function() { a6(this,'q6c','q6a'); };
+  // L7
+  var q7a = document.getElementById('q7a');
+  var q7b = document.getElementById('q7b');
+  var q7c = document.getElementById('q7c');
+  if (q7a) q7a.onclick = function() { a7(this,'q7a','q7b'); };
+  if (q7b) q7b.onclick = function() { a7(this,'q7b','q7b'); };
+  if (q7c) q7c.onclick = function() { a7(this,'q7c','q7b'); };
+
+  updateStars();
+  initMath();
+};
+
+// ── LESSON 4 ───────────────────────────────
+function testAge() {
+  var age = parseInt(document.getElementById('aslider').value);
+  var out = document.getElementById('aout');
+  out.style.display = 'block';
+  if (age >= 5) {
+    out.textContent = 'Robot says: You can go to school! (age=' + age + ' which is >= 5)';
+  } else {
+    out.textContent = 'Robot says: Stay home and play! (age=' + age + ' which is < 5)';
+  }
+  addStar(1);
+}
+
+// ── LESSON 5 ───────────────────────────────
+function runLoop() {
+  var n = parseInt(document.getElementById('lslider').value);
+  var out = document.getElementById('lout');
+  var html = '';
+  var i;
+  for (i = 0; i < n; i++) {
+    html += 'Hello! (time ' + (i+1) + ' of ' + n + ')<br>';
+  }
+  out.innerHTML = html;
+  addStar(1);
+}
+
+// ── LESSON 6 ───────────────────────────────
+function myList() {
+  var f1 = document.getElementById('f1').value || 'apple';
+  var f2 = document.getElementById('f2').value || 'banana';
+  var box = document.getElementById('mylist');
+  box.style.display = 'block';
+  box.innerHTML =
+    '<span class="cmt"># Your very own list!</span><br>' +
+    'my_list = ["' + f1 + '", "' + f2 + '"]<br>' +
+    '<span class="kw">print</span>(my_list[0]) <span class="cmt">&#8594; ' + f1 + '</span><br>' +
+    '<span class="kw">print</span>(my_list[1]) <span class="cmt">&#8594; ' + f2 + '</span>';
+  addStar(2);
+}
+
+// ── LESSON 7 ───────────────────────────────
+function castSpell() {
+  var name = document.getElementById('spellname').value || 'Friend';
+  var out = document.getElementById('spellout');
+  out.style.display = 'block';
+  out.textContent = 'Robot says: Hello, ' + name + '!';
+  addStar(1);
+}
+
+// ── BIG QUIZ ───────────────────────────────
+var quizQs = [
+  {q:'What does print() do in Python?', opts:['Makes the robot talk','Prints on paper','Deletes things'], a:0},
+  {q:'Which one is a variable?', opts:['print()','name = "Rajveer"','Python'], a:1},
+  {q:'What does print(2 + 2) show?', opts:['"2+2"','4','Nothing'], a:1},
+  {q:'What does "if" let the robot do?', opts:['Loop forever','Make a decision','Store a number'], a:1},
+  {q:'range(4) makes a loop run how many times?', opts:['3 times','4 times','5 times'], a:1},
+  {q:'In a list, what number is the FIRST item?', opts:['1','0','2'], a:1},
+  {q:'What does "def" mean in Python?', opts:['Delete','Define a function','Do a loop'], a:1}
+];
+var quizIdx = 0;
+
+function startQuiz() { quizIdx = 0; renderQuiz(); }
+
+function renderQuiz() {
+  var bar = document.getElementById('qbar');
+  if (bar) bar.style.width = Math.round((quizIdx / quizQs.length) * 100) + '%';
+  var area = document.getElementById('qarea');
+  if (!area) return;
+  if (quizIdx >= quizQs.length) {
+    if (bar) bar.style.width = '100%';
+    area.innerHTML =
+      '<div style="font-size:40px;text-align:center;padding:14px">&#127881;&#11088;&#127882;</div>' +
+      '<div class="out-box" style="text-align:center;font-size:17px"><strong>Quiz complete! Amazing!</strong><br>You are a real Python programmer!<br><br>Total stars: ' + stars + ' &#11088;</div>';
+    return;
+  }
+  var q = quizQs[quizIdx];
+  var html =
+    '<div style="background:#f5f3ff;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-weight:700;color:#5b21b6">Question ' + (quizIdx+1) + ' of ' + quizQs.length + '</div>' +
+    '<div style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:14px;line-height:1.5">' + q.q + '</div>';
+  var i;
+  for (i = 0; i < q.opts.length; i++) {
+    html += '<button class="qbtn" id="qopt' + i + '" onclick="ansQuiz(' + i + ',' + q.a + ')">' + q.opts[i] + '</button>';
+  }
+  html += '<div class="fb" id="qfb"></div>';
+  area.innerHTML = html;
+}
+
+function ansQuiz(chosen, correct) {
+  var area = document.getElementById('qarea');
+  var btns = area.getElementsByTagName('button');
+  var i;
+  for (i = 0; i < btns.length; i++) btns[i].style.pointerEvents = 'none';
+  var fb = document.getElementById('qfb');
+  var chosenBtn = document.getElementById('qopt' + chosen);
+  var correctBtn = document.getElementById('qopt' + correct);
+  if (chosen === correct) {
+    if (chosenBtn) chosenBtn.className = 'qbtn ok';
+    fb.textContent = 'Amazing! +3 stars!';
+    fb.style.color = '#14532d';
+    addStar(3);
+  } else {
+    if (chosenBtn) chosenBtn.className = 'qbtn bad';
+    if (correctBtn) correctBtn.className = 'qbtn ok';
+    fb.textContent = 'Almost! Check the green answer. You\'ve got this!';
+    fb.style.color = '#9f1239';
+  }
+  setTimeout(function() { quizIdx++; renderQuiz(); }, 1800);
+}
+
+// ── BUILD ──────────────────────────────────
+var buildBlocks = [
+  {t:'name = "Rajveer"',              c:'btn-p', v:'name'},
+  {t:'age = 6',                       c:'btn-b', v:'age'},
+  {t:'print("Hello! My name is:")',   c:'btn-y', v:'p_intro'},
+  {t:'print(name)',                   c:'btn-t', v:'p_name'},
+  {t:'print("I am years old:")',      c:'btn-g', v:'p_age_intro'},
+  {t:'print(age)',                    c:'btn-o', v:'p_age'},
+  {t:'print("I love Python!")',       c:'btn-pk',v:'p_love'}
+];
+var buildOrder = [];
+
+function initBuild() {
+  buildOrder = [];
+  var src = document.getElementById('bsrc');
+  var zone = document.getElementById('bzone');
+  var bout = document.getElementById('bout');
+  if (!src || !zone) return;
+  src.innerHTML = '';
+  zone.innerHTML = '<span style="color:#9ca3af;font-size:14px">Tap blocks above to add them here...</span>';
+  if (bout) bout.style.display = 'none';
+  var i;
+  for (i = 0; i < buildBlocks.length; i++) {
+    (function(idx) {
+      var chip = document.createElement('button');
+      chip.className = 'chip ' + buildBlocks[idx].c;
+      chip.id = 'bc' + idx;
+      chip.textContent = buildBlocks[idx].t;
+      chip.onclick = function() { addBlock(idx); };
+      src.appendChild(chip);
+    })(i);
+  }
+}
+
+function addBlock(i) {
+  var chip = document.getElementById('bc' + i);
+  if (!chip || chip.style.opacity === '0.3') return;
+  chip.style.opacity = '0.3';
+  chip.style.pointerEvents = 'none';
+  buildOrder.push(i);
+  var zone = document.getElementById('bzone');
+  var hint = zone.querySelector('span');
+  if (hint) zone.removeChild(hint);
+  var tag = document.createElement('div');
+  tag.className = 'chip ' + buildBlocks[i].c;
+  tag.style.display = 'block';
+  tag.style.marginBottom = '6px';
+  tag.textContent = buildBlocks[i].t;
+  zone.appendChild(tag);
+}
+
+function runBuild() {
+  var bout = document.getElementById('bout');
+  bout.style.display = 'block';
+  if (buildOrder.length === 0) { bout.textContent = 'Tap some blocks first!'; return; }
+  var varName = '', varAge = '', lines = [];
+  var i, t;
+  for (i = 0; i < buildOrder.length; i++) {
+    t = buildBlocks[buildOrder[i]].t;
+    if (t.indexOf('name =') === 0) varName = 'Rajveer';
+    if (t.indexOf('age =') === 0) varAge = '6';
+    if (t === 'print("Hello! My name is:")') lines.push('Hello! My name is:');
+    if (t === 'print(name)') lines.push(varName || '(set name first!)');
+    if (t === 'print("I am years old:")') lines.push('I am years old:');
+    if (t === 'print(age)') lines.push(varAge || '(set age first!)');
+    if (t === 'print("I love Python!")') lines.push('I love Python!');
+  }
+  if (lines.length === 0) { bout.textContent = 'Add some print() blocks to see output!'; return; }
+  var html = '';
+  for (i = 0; i < lines.length; i++) html += '&#9989; ' + lines[i] + '<br>';
+  bout.innerHTML = html;
+  addStar(3);
+}
+</script>
+</body>
+</html>
